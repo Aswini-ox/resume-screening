@@ -1,193 +1,256 @@
-# AI Resume Screening System
+# 🚀 AI Resume Screening System
 
-An enterprise-style NLP platform that extracts, classifies, and ranks resumes against
-job descriptions using classic ML techniques — TF-IDF, cosine similarity, and a
-compared trio of classifiers (Naive Bayes, SVM, Logistic Regression) — served through
-a FastAPI backend and a React dashboard ("ScreenDesk").
+### Intelligent Recruitment | AI-Powered Resume Analysis | Smart Candidate Matching
 
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge\&logo=python\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />
+&#x20; \<img src="[https://img.shields.io/badge/Machine-Learning-orange?style=for-the-badge](https://img.shields.io/badge/Machine-Learning-orange?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/NLP-Enabled-purple?style=for-the-badge](https://img.shields.io/badge/NLP-Enabled-purple?style=for-the-badge)" />
+\</p>
+
+\<p align="center">
+&#x20; \<strong>Transform Recruitment with Artificial Intelligence.\</strong>
+&#x20; \<br/>
+&#x20; An intelligent resume screening platform designed to simplify hiring, analyze candidate profiles, and support smarter recruitment decisions.
+\</p>
+
+---
+
+## 🌟 Overview
+
+The **AI Resume Screening System** is a modern recruitment platform combining Artificial Intelligence, Machine Learning, and Natural Language Processing to streamline resume evaluation.
+
+It helps recruiters organize job opportunities, analyze candidate profiles, identify relevant skills, and explore candidate-matching insights through an interactive dashboard.
+
+## ✨ Key Features
+
+### 🤖 AI-Powered Resume Screening
+
+- Automated resume analysis.
+- Resume information extraction and processing.
+- Relevant skill and keyword identification.
+- Intelligent candidate evaluation.
+
+### 🎯 Smart Candidate Matching
+
+- Compare candidate profiles with job requirements.
+- Analyze relevant skills and qualifications.
+- Display candidate matching indicators.
+- Organize candidates by job relevance.
+
+### 📊 Interactive Analytics Dashboard
+
+- Recruitment overview.
+- Candidate statistics.
+- Resume screening insights.
+- KPI cards and visual indicators.
+- Centralized candidate management.
+
+### 💼 Job Management
+
+- Manage job opportunities.
+- View job requirements.
+- Organize recruitment information.
+- Connect resumes with relevant job positions.
+
+### 🧠 Machine Learning Integration
+
+- Natural Language Processing.
+- Text preprocessing.
+- Machine learning-based analysis.
+- Feature extraction and classification.
+
+### ⚙️ Application Architecture
+
+- REST API communication.
+- Modular React components.
+- Backend service separation.
+- Database integration.
+- Kubernetes deployment configuration.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category         | Technologies            |
+| ---------------- | ----------------------- |
+| Frontend         | React.js, JavaScript    |
+| Styling          | Tailwind CSS            |
+| Build Tool       | Vite                    |
+| Backend          | Python, FastAPI         |
+| Machine Learning | Scikit-learn            |
+| NLP              | Text Processing, TF-IDF |
+| Database         | PostgreSQL              |
+| Caching          | Redis                   |
+| API              | REST API                |
+| Containerization | Docker                  |
+| Orchestration    | Kubernetes              |
+| Version Control  | Git, GitHub             |
+
+---
+
+## 🏗️ System Architecture
+
+```text
+                 AI RESUME SCREENING SYSTEM
+                            |
+             +--------------+--------------+
+             |                             |
+          FRONTEND                      BACKEND
+             |                             |
+        React + Vite                    FastAPI
+             |                             |
+        Dashboard UI                REST API Services
+             |                             |
+       Resume Management           Resume Processing
+             |                             |
+             +--------------+--------------+
+                            |
+                     NLP + TF-IDF
+                            |
+                  Candidate Matching
+                            |
+                    Analysis Results
+                            |
+                 +----------+----------+
+                 |                     |
+             PostgreSQL              Redis
 ```
-Resume (PDF/DOCX) → text extraction → preprocessing (clean/tokenize/stem)
-    → TF-IDF vectorization → category classification (NB / SVM / LogReg)
-Job description → same preprocessing → TF-IDF → cosine similarity vs. every resume
-    → ranked candidate list with matched keywords
-```
 
-## What's inside
+---
 
-```
+## 📂 Project Structure
+
+```text
 resume-screening/
-├── backend/                  FastAPI service + NLP pipeline
+│
+├── backend/
 │   ├── app/
-│   │   ├── main.py           App entrypoint, CORS, routers
-│   │   ├── config.py         Env-based settings
-│   │   ├── database.py       SQLAlchemy (SQLite by default, Postgres in Docker)
-│   │   ├── models.py         Resume / Job / TrainingRun ORM tables
-│   │   ├── schemas.py        Pydantic request/response models
-│   │   ├── nlp/
-│   │   │   ├── extraction.py      PDF/DOCX/TXT text extraction
-│   │   │   ├── preprocessing.py   Clean → tokenize → stopwords → stem
-│   │   │   ├── similarity.py      TF-IDF + cosine similarity ranking
-│   │   │   ├── train.py           Train & compare NB / SVM / LogReg, log to MLflow
-│   │   │   └── classify.py        Predict category for a new resume
-│   │   ├── routers/          /api/resumes, /api/jobs, /api/train
-│   │   └── utils/cache.py    Redis caching (degrades gracefully if unavailable)
-│   ├── data/
-│   │   ├── synthetic_resumes.csv       Labeled training data (6 categories, 330 rows)
-│   │   └── sample_job_description.txt  Example JD for quick testing
-│   ├── requirements.txt      pip dependencies
-│   ├── environment.yml       Conda environment spec
-│   └── Dockerfile
-├── frontend/                  React + Vite + Tailwind dashboard ("ScreenDesk")
+│   ├── requirements.txt
+│   └── ...
+│
+├── frontend/
 │   ├── src/
-│   │   ├── pages/             Overview, Resumes, Jobs & Ranking, Classifier Training
-│   │   ├── components/        Sidebar, MatchMeter, CandidateRow, ResumeCard, etc.
-│   │   └── api/client.js      Axios API client
-│   └── Dockerfile              Multi-stage build → nginx
-├── k8s/                        Example Kubernetes manifests (illustrative)
-└── docker-compose.yml          Postgres + Redis + MLflow + backend + frontend
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   │   ├── Jobs.jsx
+│   │   │   ├── Overview.jsx
+│   │   │   ├── Resumes.jsx
+│   │   │   └── Train.jsx
+│   │   ├── styles/
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+│
+├── k8s/
+│   ├── 00-namespace.yaml
+│   ├── 01-postgres.yaml
+│   ├── 02-redis.yaml
+│   ├── 03-backend.yaml
+│   ├── 04-frontend.yaml
+│   └── README.md
+│
+├── README.md
+└── .gitignore
 ```
-
-**Tech stack:** Python, scikit-learn (TF-IDF, Naive Bayes, SVM, Logistic Regression),
-pdfplumber, python-docx, NLTK (stemming), FastAPI, MLflow, SQLAlchemy (PostgreSQL or
-SQLite), Redis, React, Vite, Tailwind CSS, Docker, Kubernetes.
 
 ---
 
-## Option A — Run with Docker (recommended, full stack)
+## ⚡ Getting Started
 
-Brings up Postgres, Redis, an MLflow tracking server, the FastAPI backend, and the
-React frontend together.
-
-**Requirements:** Docker and Docker Compose.
+### 1. Clone the repository
 
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/Aswini-ox/resume-screening.git
 cd resume-screening
-
-docker compose up --build
 ```
 
-Once containers are healthy:
-
-| Service    | URL                              |
-|------------|-----------------------------------|
-| Frontend   | http://localhost:3000             |
-| Backend API| http://localhost:8000/docs (Swagger UI) |
-| MLflow UI  | http://localhost:5000             |
-| Postgres   | localhost:5432 (user/pass: `screenapp`/`screenapp`) |
-| Redis      | localhost:6379                    |
-
-Open **http://localhost:3000**, go to **Classifier Training** and click **Run training
-pipeline** (uses the bundled synthetic dataset — no upload required), then go to
-**Resumes** to upload a few PDF/DOCX resumes and **Jobs & Ranking** to post a job
-description and see them ranked.
-
-Stop everything with `docker compose down` (add `-v` to also delete the Postgres/MLflow volumes).
-
----
-
-## Option B — Run without Docker, using Anaconda
-
-Runs the backend against a local SQLite file (zero config) and the frontend via the
-Vite dev server. Postgres/Redis/MLflow server are optional in this mode — the app
-falls back gracefully if they're not running.
-
-### 1. Backend
+### 2. Backend Setup
 
 ```bash
-cd resume-screening/backend
-
-# Create and activate the conda environment
-conda env create -f environment.yml
-conda activate resume-screening
-
-# (Optional) copy env config — defaults already work with no changes
-cp .env.example .env
-
-# Run the API
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+cd backend
+python -m venv venv
 ```
 
-The API is now live at **http://localhost:8000** (interactive docs at `/docs`).
-It creates `backend/data/app.db` (SQLite) automatically on first run — no database
-setup needed. Redis and MLflow are used opportunistically:
+Activate the environment on Windows:
 
-- **Without Redis running**, ranking responses simply skip the cache — no errors.
-- **Without an MLflow server**, `MLFLOW_TRACKING_URI=file:./mlruns` (the default) logs
-  runs to a local `backend/mlruns/` folder instead — view them anytime with:
-  ```bash
-  mlflow ui --backend-store-uri ./mlruns
-  ```
+```powershell
+venv\Scripts\activate
+```
 
-*(Optional, if you want Postgres/Redis/MLflow server locally instead of the defaults:
-install them separately, or run just those containers with
-`docker compose up postgres redis mlflow`, and adjust `backend/.env` accordingly.)*
-
-### 2. Frontend
-
-Open a second terminal:
+Install dependencies:
 
 ```bash
-cd resume-screening/frontend
+pip install -r requirements.txt
+```
 
-# Requires Node.js 18+ (not part of the conda env — install via nvm, your OS
-# package manager, or `conda install -c conda-forge nodejs=20`)
+Start the backend using the actual FastAPI entry point configured in the project.
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
 npm install
-
-cp .env.example .env   # VITE_API_URL=http://localhost:8000 (already the default)
-
 npm run dev
 ```
 
-Open **http://localhost:5173**.
+Open the local frontend URL displayed in the terminal.
+
+### 4. API Documentation
+
+Once the backend is running, access:
+
+`http://localhost:8000/docs`
+
+*Configure the required environment variables and database services before launching the application.*
 
 ---
 
-## Using the app
+## 🔐 Security & Reliability
 
-1. **Classifier Training** — click **Run training pipeline** once to train Naive
-   Bayes, SVM, and Logistic Regression on the bundled labeled dataset (six categories:
-   Data Scientist, Software Engineer, Product Manager, Sales Executive, HR Specialist,
-   Marketing Manager) and keep the best performer for auto-tagging.
-2. **Resumes** — upload PDF/DOCX/TXT resumes. Each one is text-extracted, a candidate
-   name is guessed from the first lines, and (once trained) auto-tagged with a
-   predicted category + confidence.
-3. **Jobs & Ranking** — paste a job description (try `backend/data/sample_job_description.txt`),
-   and every uploaded resume is scored by TF-IDF cosine similarity against it, ranked
-   highest match first, with the overlapping keywords shown per candidate.
+- Environment-based configuration.
+- API request validation.
+- Structured backend architecture.
+- Database integration.
+- Container deployment configuration.
+- Separation of frontend and backend services.
 
-## API reference
+Never commit credentials, private API keys, or production database passwords.
 
-| Method | Endpoint                | Description |
-|--------|--------------------------|-------------|
-| GET    | `/api/health`            | Health check |
-| POST   | `/api/resumes/upload`    | Upload a resume (multipart: `.pdf`, `.docx`, or `.txt`) |
-| GET    | `/api/resumes`           | List all uploaded resumes |
-| GET    | `/api/resumes/{id}`      | Get one resume's detail |
-| DELETE | `/api/resumes/{id}`      | Remove a resume |
-| POST   | `/api/jobs`              | Create a job: `{"title": "...", "description": "..."}` |
-| GET    | `/api/jobs`              | List all jobs |
-| GET    | `/api/jobs/{id}/rank`    | Ranked candidates for a job (cached) |
-| POST   | `/api/train`             | Train/compare classifiers: `{"test_size": 0.2}` |
-| GET    | `/api/train/history`     | List past training runs |
+---
 
-Full interactive documentation is always available at `/docs` while the backend is running.
+## 🚀 Future Enhancements
 
-## Notes & simplifications
+- Advanced resume parsing using NLP.
+- Deep learning-based candidate matching.
+- AI-powered interview question generation.
+- Automated candidate ranking.
+- Explainable AI for recruitment decisions.
+- Multi-format resume support.
+- Cloud deployment and scalability.
+- Advanced recruitment analytics.
 
-- **The bundled training data is synthetic** (keyword templates per category), so
-  classifier accuracy will look unrealistically high (often 100%). It exists so the
-  pipeline is runnable out of the box — swap in a real labeled resume dataset (e.g.
-  from Kaggle) for meaningful benchmark numbers.
-- **Lemmatization is approximated with Porter stemming** (`nltk.stem.PorterStemmer`),
-  which needs no external corpus download — unlike full WordNet lemmatization, which
-  requires fetching NLTK data at runtime. This keeps the app runnable fully offline.
-- Training runs synchronously inside the request for simplicity (fast on the bundled
-  dataset). For a large production dataset, move `run_training()` into a background
-  task or a queue (Celery/RQ).
-- Candidate name detection is a simple heuristic (first "Title Case, two-to-four-word"
-  line in the resume) — good enough for a demo, not a substitute for a trained NER model.
-- Resume files are text-extracted on upload; the original binary isn't persisted. Add
-  object storage (S3/GCS) if you need to keep the source files.
-- The Kubernetes manifests in `k8s/` are minimal examples (no autoscaling, TLS, or
-  persistent volume claims for Postgres) — see `k8s/README.md`.
+---
+
+## 🎯 Project Goals
+
+Demonstrate how Artificial Intelligence and Machine Learning can support modern recruitment workflows by reducing repetitive screening tasks and helping recruiters organize candidate information more efficiently.
+
+---
+
+## 👩‍💻 Developer
+
+**Aswini R I**
+
+B.E. Computer Science and Engineering | AI & Software Development Enthusiast
+
+\<p align="center">   \<a href="[https://github.com/Aswini-ox](https://github.com/Aswini-ox)">     \<img src="[https://img.shields.io/badge/GitHub-Aswini--ox-black?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Aswini--ox-black?style=for-the-badge\&logo=github)" />   \</a>   \<a href="[https://github.com/Aswini-ox/resume-screening](https://github.com/Aswini-ox/resume-screening)">     \<img src="[https://img.shields.io/badge/Project-Repository-blue?style=for-the-badge&logo=github](https://img.shields.io/badge/Project-Repository-blue?style=for-the-badge\&logo=github)" />   \</a> \</p>
+
+---
+
+\<p align="center">   ⭐ If you find this project interesting, consider starring the repository!   \<br/>\<br/>   \<strong>Building Intelligent Solutions for a Smarter Future. 🚀\</strong> \</p>
