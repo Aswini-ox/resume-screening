@@ -1,0 +1,9 @@
+Senior Data Scientist
+
+We are looking for a Senior Data Scientist to join our analytics team. The ideal
+candidate has strong experience in Python, machine learning, and deep learning,
+with hands-on skills in pandas, numpy, and scikit-learn. You will build and deploy
+predictive models using regression, classification, and clustering techniques,
+run A/B testing experiments, and communicate findings through data visualization.
+Experience with TensorFlow or PyTorch, SQL, and feature engineering is highly
+valued. Familiarity with NLP and model deployment to production is a plus.

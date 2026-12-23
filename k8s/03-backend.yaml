@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: resume-screening
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: backend }
+  template:
+    metadata:
+      labels: { app: backend }
+    spec:
+      containers:
+        - name: backend
+          image: your-registry/resume-screening-backend:latest
+          ports: [{ containerPort: 8000 }]
+          env:
+            - name: DATABASE_URL
+              value: postgresql+psycopg2://screenapp:screenapp@postgres:5432/resume_screening
+            - name: REDIS_URL
+              value: redis://redis:6379/0
+            - name: MLFLOW_TRACKING_URI
+              value: file:./mlruns
+            - name: CORS_ORIGINS
+              value: "*"
+          readinessProbe:
+            httpGet: { path: /api/health, port: 8000 }
+            initialDelaySeconds: 5
+          livenessProbe:
+            httpGet: { path: /api/health, port: 8000 }
+            initialDelaySeconds: 15
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: resume-screening
+spec:
+  selector: { app: backend }
+  ports:
+    - port: 8000
+      targetPort: 8000
