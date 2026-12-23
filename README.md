@@ -1,30 +1,39 @@
+
 # 🚀 AI Resume Screening System
 
 ### Intelligent Recruitment | AI-Powered Resume Analysis | Smart Candidate Matching
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge\&logo=python\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />
-&#x20; \<img src="[https://img.shields.io/badge/Machine-Learning-orange?style=for-the-badge](https://img.shields.io/badge/Machine-Learning-orange?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/NLP-Enabled-purple?style=for-the-badge](https://img.shields.io/badge/NLP-Enabled-purple?style=for-the-badge)" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/Machine-Learning-orange?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/NLP-Enabled-purple?style=for-the-badge" />
+</p>
 
-\<p align="center">   \<strong>Transform Recruitment with Artificial Intelligence.\</strong>   \<br/>   An intelligent resume screening platform designed to simplify hiring, analyze candidate profiles, and support smarter recruitment decisions. \</p>
+<p align="center">
+  <strong>Transform Recruitment with Artificial Intelligence.</strong>
+  <br/>
+  An intelligent resume screening platform designed to simplify hiring, analyze candidate profiles, and support smarter recruitment decisions.
+</p>
 
-\<p align="center">   \<a href="[https://github.com/Aswini-ox/resume-screening](https://github.com/Aswini-ox/resume-screening)">     \<img src="[https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge\&logo=github)" />   \</a>   \<img src="[https://img.shields.io/badge/Domain-AI%20%26%20ML-blueviolet?style=for-the-badge](https://img.shields.io/badge/Domain-AI%20%26%20ML-blueviolet?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Status-Development-orange?style=for-the-badge](https://img.shields.io/badge/Status-Development-orange?style=for-the-badge)" /> \</p>
+<p align="center">
+  <a href="https://github.com/Aswini-ox/resume-screening">
+    <img src="https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github" />
+  </a>
+  <img src="https://img.shields.io/badge/Domain-AI%20%26%20ML-blueviolet?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Status-Development-orange?style=for-the-badge" />
+</p>
 
 ---
 
 ## 🌟 Overview
 
-The **AI Resume Screening System** is an intelligent recruitment platform that combines Artificial Intelligence, Machine Learning, and Natural Language Processing (NLP) to simplify the resume evaluation process.
+The **AI Resume Screening System** is an intelligent recruitment platform that combines Artificial Intelligence, Machine Learning, and Natural Language Processing (NLP) to simplify resume evaluation.
 
-Traditional recruitment involves manually reviewing numerous resumes, identifying relevant skills, and comparing candidate qualifications against job requirements. This process can be time-consuming and challenging.
+Traditional recruitment involves manually reviewing numerous resumes, identifying relevant skills, and comparing candidate qualifications against job requirements. This process can be time-consuming.
 
 This project aims to streamline recruitment workflows through automated resume analysis, intelligent candidate matching, and an interactive analytics dashboard.
-
-The platform provides a centralized environment where recruiters can manage job opportunities, analyze candidate profiles, and explore resume-matching insights.
 
 ## 🎯 Project Objectives
 
@@ -94,58 +103,54 @@ The platform provides a centralized environment where recruiters can manage job 
 
 ## 🛠️ Technology Stack
 
-| Category             | Technologies            |
-| -------------------- | ----------------------- |
-| Programming Language | Python, JavaScript      |
-| Frontend             | React.js                |
-| Styling              | Tailwind CSS            |
-| Build Tool           | Vite                    |
-| Backend              | FastAPI                 |
-| Machine Learning     | Scikit-learn            |
-| NLP                  | TF-IDF, Text Processing |
-| Database             | PostgreSQL              |
-| Caching              | Redis                   |
-| API                  | REST API                |
-| Containerization     | Docker                  |
-| Orchestration        | Kubernetes              |
-| Version Control      | Git, GitHub             |
+| Category | Technologies |
+|---|---|
+| Programming Language | Python, JavaScript |
+| Frontend | React.js |
+| Styling | Tailwind CSS |
+| Build Tool | Vite |
+| Backend | FastAPI |
+| Machine Learning | Scikit-learn |
+| NLP | TF-IDF, Text Processing |
+| Database | PostgreSQL |
+| Caching | Redis |
+| API | REST API |
+| Containerization | Docker |
+| Orchestration | Kubernetes |
+| Version Control | Git, GitHub |
 
 ---
 
 ## 🏗️ System Architecture
 
 ```text
-                    AI RESUME SCREENING SYSTEM
-                                |
-                 +--------------+--------------+
-                 |                             |
-              FRONTEND                      BACKEND
-                 |                             |
-             React + Vite                   FastAPI
-                 |                             |
-          Interactive UI                 REST API Services
-                 |                             |
-          +------+-------+              +------+-------+
-          |              |              |              |
-       Overview        Jobs       Resume Processing  API
-          |              |              |
-          +--------------+--------------+
+              AI RESUME SCREENING SYSTEM
                          |
-                  NLP PROCESSING
+             +-----------+-----------+
+             |                       |
+          FRONTEND                 BACKEND
+             |                       |
+         React + Vite              FastAPI
+             |                       |
+        Interactive UI          REST API Services
+             |                       |
+             +-----------+-----------+
+                         |
+                   NLP PROCESSING
                          |
                   Text Preprocessing
                          |
-                    TF-IDF
+                       TF-IDF
                          |
-                Candidate Matching
+                 Candidate Matching
                          |
                   Analysis Results
                          |
-              +----------+----------+
-              |                     |
-          PostgreSQL              Redis
-              |
-         Candidate Data
+                 +-------+-------+
+                 |               |
+             PostgreSQL        Redis
+                 |
+           Candidate Data
 ```
 
 ---
@@ -164,7 +169,6 @@ resume-screening/
 │   ├── src/
 │   │   ├── api/
 │   │   │   └── client.js
-│   │   │
 │   │   ├── components/
 │   │   │   ├── CandidateRow.jsx
 │   │   │   ├── EmptyState.jsx
@@ -173,18 +177,14 @@ resume-screening/
 │   │   │   ├── MatchMeter.jsx
 │   │   │   ├── ResumeCard.jsx
 │   │   │   └── Sidebar.jsx
-│   │   │
 │   │   ├── pages/
 │   │   │   ├── Jobs.jsx
 │   │   │   ├── Overview.jsx
 │   │   │   ├── Resumes.jsx
 │   │   │   └── Train.jsx
-│   │   │
 │   │   ├── styles/
 │   │   │   └── index.css
-│   │   │
 │   │   └── main.jsx
-│   │
 │   ├── package.json
 │   ├── tailwind.config.js
 │   └── vite.config.js
@@ -259,8 +259,6 @@ http://localhost:8000/docs
 
 ## 🧪 Testing and Validation
 
-Recommended validation areas:
-
 - Resume input validation.
 - Candidate information processing.
 - API request and response handling.
@@ -317,10 +315,27 @@ Never commit private API keys, passwords, database credentials, or confidential 
 
 ## 👩‍💻 Developer
 
-\<p align="center">   \<strong>Aswini R I\</strong>   \<br/>   B.E. Computer Science and Engineering   \<br/>   AI & Software Development Enthusiast \</p>
+<p align="center">
+  <strong>Aswini R I</strong>
+  <br/>
+  B.E. Computer Science and Engineering
+  <br/>
+  AI & Software Development Enthusiast
+</p>
 
-\<p align="center">   \<a href="[https://github.com/Aswini-ox](https://github.com/Aswini-ox)">     \<img src="[https://img.shields.io/badge/GitHub-Aswini--ox-black?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Aswini--ox-black?style=for-the-badge\&logo=github)" />   \</a>   \<a href="[https://github.com/Aswini-ox/resume-screening](https://github.com/Aswini-ox/resume-screening)">     \<img src="[https://img.shields.io/badge/Project-Repository-blue?style=for-the-badge&logo=github](https://img.shields.io/badge/Project-Repository-blue?style=for-the-badge\&logo=github)" />   \</a> \</p>
+<p align="center">
+  <a href="https://github.com/Aswini-ox">
+    <img src="https://img.shields.io/badge/GitHub-Aswini--ox-black?style=for-the-badge&logo=github" />
+  </a>
+  <a href="https://github.com/Aswini-ox/resume-screening">
+    <img src="https://img.shields.io/badge/Project-Repository-blue?style=for-the-badge&logo=github" />
+  </a>
+</p>
 
 ---
 
-\<p align="center">   ⭐ If you find this project interesting, consider starring the repository!   \<br/>\<br/>   \<strong>Building Intelligent Solutions for a Smarter Future. 🚀\</strong> \</p>
+<p align="center">
+  ⭐ If you find this project interesting, consider starring the repository!
+  <br/><br/>
+  <strong>Building Intelligent Solutions for a Smarter Future. 🚀</strong>
+</p>
